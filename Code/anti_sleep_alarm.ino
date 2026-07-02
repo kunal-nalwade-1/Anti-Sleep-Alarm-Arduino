@@ -1,0 +1,9 @@
+/**  * ANTI SLEEP ALARM FOR DRIVERS USING ARDUINO  *   * Pin Configuration:  * Pin 2  → IR Sensor Input  * Pin 6  → Buzzer  * Pin 8  → LED (Brake Light)  * Pin 4  → Motor (Vehicle Motion)  *   * Working Logic:  * - Eyes closed > 3 sec  → Buzzer ON  * - Eyes closed > 6 sec  → Brake Light ON  * - Eyes closed > 9 sec  → Motor OFF (Vehicle Stop)  */
+
+const int sensorPin = 2;      // IR Sensor Input const int buzzerPin = 6;      // Buzzer Output const int ledPin = 8;         // Brake Light Output const int motorPin = 4;       // Motor Output
+
+unsigned long sensorOnTime = 0;  // Timer for eye closure duration
+
+void setup() {     pinMode(sensorPin, INPUT);     pinMode(buzzerPin, OUTPUT);     pinMode(ledPin, OUTPUT);     pinMode(motorPin, OUTPUT); }
+
+void loop() {     int sensorValue = digitalRead(sensorPin);          if (sensorValue == HIGH) {  // Sensor ON = Eyes Closed                  if (sensorOnTime == 0) {             sensorOnTime = millis();         }                  // Stage 1: After 3 seconds → Buzzer ON         if (millis() - sensorOnTime >= 3000) {             digitalWrite(buzzerPin, HIGH);         }                  // Stage 2: After 6 seconds → Brake Light ON         if (millis() - sensorOnTime >= 6000) {             digitalWrite(ledPin, HIGH);         }                  // Stage 3: After 9 seconds → Motor OFF (Vehicle Stop)         if (millis() - sensorOnTime >= 9000) {             digitalWrite(motorPin, LOW);         }              } else {  // Sensor OFF = Eyes Open (Normal State)         digitalWrite(motorPin, HIGH);   // Motor ON         digitalWrite(buzzerPin, LOW);   // Buzzer OFF         digitalWrite(ledPin, LOW);      // LED OFF         sensorOnTime = 0;               // Reset Timer     } }

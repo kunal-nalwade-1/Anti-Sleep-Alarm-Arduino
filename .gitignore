@@ -1,0 +1,9 @@
+# Compiled files *.hex *.elf *.d
+
+# Backup files *~ *.bak *.tmp
+
+# IDE files .vscode/ .idea/
+
+# System files .DS_Store Thumbs.db
+
+# Temporary build files build/ dist/
