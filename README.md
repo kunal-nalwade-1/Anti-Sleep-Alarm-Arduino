@@ -39,7 +39,7 @@ An Arduino-based anti-sleep alarm system designed to detect driver drowsiness us
 | 2110950068    | Dhange Rohit Shivasharan |
 | 2110950099    | Nalwade Kunal Nitin      |
 
-**Mentor:** ‎‎‎‎‎ Mrs. Dharashive A.S.  
+**Mentor:** Mrs. Dharashive A.S.  
 **Department:** Computer Engineering  
 **Academic Year:** 2023-24  
 **College:** Vishweshwarayya Abhiyantriki Padvika Mahavidyalaya, Almala
