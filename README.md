@@ -1,6 +1,8 @@
 # Anti Sleep Alarm for Drivers Using Arduino
 
-## 📌 Project Overview An Arduino-based anti-sleep alarm system designed to detect driver drowsiness using an eye blink sensor. When the driver's eyes are closed for more than 3 seconds, an alarm triggers. If unresponsive, the system activates vehicle stopping mechanism.
+## 📌 Project Overview :
+
+An Arduino-based anti-sleep alarm system designed to detect driver drowsiness using an eye blink sensor. When the driver's eyes are closed for more than 3 seconds, an alarm triggers. If unresponsive, the system activates vehicle stopping mechanism.
 
 ## 🧰 Components Used
 
